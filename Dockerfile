@@ -1,10 +1,10 @@
 FROM python:3.8.12-slim
 WORKDIR /app
-COPY [ 'requirements.txt', '/']
+COPY [ 'requirements.txt', './']
 
 RUN pip -r requirements.txt
 
-COPY ["predict.py", "model_C=1.0.bin", "./"]
+COPY ["predict.py", "dropout_0.3_10.h5", "./"]
 
 EXPOSE 9696
 

@@ -8,7 +8,7 @@ from flask import Flask, request, jsonify
 # -------------------------------------------------
 # Configuration
 # -------------------------------------------------
-MODEL_PATH = "best_claim_damage_model.h5"
+MODEL_PATH = "dropout_0.3_10.h5"
 IMAGE_SIZE = (224, 224)
 CLASS_NAMES = ["whole", "damage"]
 

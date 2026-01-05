@@ -1,17 +1,3 @@
-# %% [markdown]
-# # Insurance Claims – Vehicle Damage Classification
-# 
-# ##  Dataset Reference:
-# Car Damage Dataset (Kaggle)
-# https://www.kaggle.com/datasets/anujms/car-damage-detection
-# 
-# Classes:
-# 
-# - 0 - No Damage
-# - 1 - Minor Damage
-# - 2 - Major Damage
-
-# %%
 import os
 import random
 import numpy as np
@@ -22,7 +8,6 @@ from tensorflow.keras import layers, models, optimizers
 from tensorflow.keras.applications import ResNet50
 from tensorflow.keras.callbacks import EarlyStopping, ModelCheckpoint
 
-# %%
 SEED = 42
 random.seed(SEED)
 np.random.seed(SEED)
@@ -38,7 +23,6 @@ DATA_DIR = "../claims_data"
 CHECKPOINT_DIR = "checkpoints"
 os.makedirs(CHECKPOINT_DIR, exist_ok=True)
 
-# %%
 train_ds = tf.keras.preprocessing.image_dataset_from_directory(
     f"{DATA_DIR}/training",
     image_size=IMG_SIZE,
@@ -52,14 +36,7 @@ val_ds = tf.keras.preprocessing.image_dataset_from_directory(
     shuffle=False
 )
 
-# test_ds = tf.keras.preprocessing.image_dataset_from_directory(
-#     f"{DATA_DIR}/testing",
-#     image_size=IMG_SIZE,
-#     batch_size=BATCH_SIZE,
-#     shuffle=False
-# )
 
-# %%
 # Data Augmentation (Fixed)
 data_augmentation = tf.keras.Sequential([
     layers.RandomFlip("horizontal"),
@@ -67,7 +44,6 @@ data_augmentation = tf.keras.Sequential([
     layers.RandomZoom(0.1),
 ])
 
-# %%
 # Model Builder (Reusable)
 def build_model(learning_rate, dropout_rate):
     base_model = ResNet50(
@@ -92,8 +68,6 @@ def build_model(learning_rate, dropout_rate):
         metrics=["accuracy"]
     )
     return model
-
-# %%
 # PHASE 1 — Learning Rate Tuning (Dropout Fixed)
 # Why dropout is fixed here
 
